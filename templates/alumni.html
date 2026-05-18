@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Alumni Network Hub</h2>
+<div class="split">
+    <div>
+        <h3>Join the Network Directory</h3>
+        <form action="/alumni" method="POST">
+            <label>Full Name:</label><input type="text" name="name" required>
+            <label>Graduation Batch Year:</label><input type="number" name="batch" placeholder="e.g. 2018" required>
+            <label>Current Profession/Designation:</label><input type="text" name="profession" required>
+            <label>Email ID:</label><input type="email" name="email" required>
+            <button type="submit">Submit Profile Details</button>
+        </form>
+    </div>
+    <div>
+        <h3>Registered Alumni Hall of Fame</h3>
+        <div style="max-height: 400px; overflow-y: auto;">
+            {% for alum in alumni %}
+            <div class="card" style="margin-bottom:10px; padding:15px;">
+                <h4>{{ alum.name }} (Batch of {{ alum.batch }})</h4>
+                <p>💼 Works as: {{ alum.profession }}</p>
+            </div>
+            {% else %}
+            <p>No verified directory connections uploaded yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

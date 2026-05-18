@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Contact & Inquiry Portal</h2>
+<div class="split">
+    <div>
+        <h3>Send Desk Message</h3>
+        <form action="/contact" method="POST">
+            <label>Your Name:</label><input type="text" name="name" required>
+            <label>Email Address:</label><input type="email" name="email" required>
+            <label>Inquiry Message:</label><textarea name="message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+    <div>
+        <h3>Locate Campus Operations</h3>
+        <p>📍 School Location</p>
+        <p>📞 Phone: 000000000</p>
+        <p>✉️ Email: school@gmail.com</p>
+        
+        <div style="width: 100%; overflow: hidden; border-radius: 8px; margin-top: 20px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.340315486518!2d76.95886361533423!3d11.011684992161987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f976681%3A0x2fe11f97e20cf3b6!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+{% endblock %}

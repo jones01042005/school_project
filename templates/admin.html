@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>School Internal Office Management Console</h2>
+<p>Authorized administrator pipeline tracking metrics.</p>
+
+<div style="margin-top:40px;">
+    <h3>Active Online Admission Forms Received</h3>
+    <table style="width:100%; border-collapse: collapse; background: white; margin-top: 20px;">
+        <thead>
+            <tr style="background-color: var(--primary); color: white;">
+                <th>Student Name</th>
+                <th>Grade Sought</th>
+                <th>Parent Contact</th>
+                <th>Review Documents</th>
+                <th>System Status</th>
+                <th>Administrative Actions</th>
+                <th>Fee Management</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr style="border-bottom: 1px solid #ddd; padding: 12px;">
+                <td><strong>{{ app.student_name }}</strong><br><small>DOB: {{ app.dob }}</small></td>
+                <td>{{ app.grade }}</td>
+                <td>{{ app.parent_name }}<br><small>📞 {{ app.phone }}</small></td>
+                
+                <td>
+                    {% if app.file_data and app.file_data != 'No file' %}
+                        <div style="background: #eef2f5; padding: 5px 10px; border-radius: 4px; font-size: 13px; display: inline-block;">
+                            📄 {{ app.file_name }}
+                        </div>
+                        <br>
+                        <a href="/admin/view-document/{{ app._id }}" target="_blank" style="font-size: 12px; color: var(--secondary); text-decoration: none; font-weight: bold; display: inline-block; margin-top: 5px;">
+                            🔍 View Document from DB
+                        </a>
+                    {% else %}
+                        <span style="color:gray; font-size:13px;">No document uploaded</span>
+                    {% endif %}
+                </td>
+                
+                <td>
+                    {% if app.status == 'Pending' %}
+                        <span style="color: #f0ad4e; background: #fcf8e3; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 14px;">⏳ {{ app.status }}</span>
+                    {% elif app.status == 'Admitted' %}
+                        <span style="color: #5cb85c; background: #dff0d8; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 14px;">✅ {{ app.status }}</span>
+                    {% else %}
+                        <span style="color: #d9534f; background: #f2dede; padding: 5px 10px; border-radius: 20px; font-weight: bold; font-size: 14px;">❌ {{ app.status }}</span>
+                    {% endif %}
+                </td>
+                
+                <td>
+                    {% if app.status == 'Pending' %}
+                    <div style="display: flex; gap: 5px;">
+                        <form action="/admin/update-status/{{ app._id }}/approve" method="POST" style="margin:0;">
+                            <button type="submit" style="background-color: #5cb85c; color: white; padding: 6px 12px; font-size: 13px; border: none; border-radius: 4px; cursor: pointer;">Approve</button>
+                        </form>
+                        <form action="/admin/update-status/{{ app._id }}/reject" method="POST" style="margin:0;">
+                            <button type="submit" style="background-color: #d9534f; color: white; padding: 6px 12px; font-size: 13px; border: none; border-radius: 4px; cursor: pointer;">Reject</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <span style="color: gray; font-size: 13px;">Decision Finalized</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form action="/admin/send-fees/{{ app._id }}" method="POST" style="margin:0;">
+                        <button type="submit" style="background-color: var(--primary); color: white; padding: 6px 12px; font-size: 13px; border: none; border-radius: 4px; cursor: pointer;">
+                            ✉️ Send Fees Structure
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="padding: 20px; text-align: center;">Zero applicant records detected in the collection pipeline yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top:50px;">
+    <h3>Incoming Front-Desk Contact Enquiries</h3>
+    <div class="grid-3">
+        {% for query in queries %}
+        <div class="card" style="border-top: 4px solid var(--primary); background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <h4>From: {{ query.name }}</h4>
+            <p><strong>Reply Connection:</strong> {{ query.email }}</p>
+            <p style="background:#f9f9f9; padding:10px; border-radius:4px; font-style:italic;">"{{ query.message }}"</p>
+        </div>
+        {% else %}
+        <p>No active public queries pending resolution flags.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

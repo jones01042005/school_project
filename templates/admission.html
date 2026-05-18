@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container" style="max-width: 650px; margin: 0 auto; background: white; padding: 30px; border-radius:8px;">
+    <h2>Digital Student Admission Intake</h2>
+    <p>Skip the front desk queue. Complete fields below directly to initialize the registration pipeline.</p>
+    <hr style="border:0; border-top:1px solid #eee;">
+    
+    <form action="{{ url_for('admission') }}" method="POST" enctype="multipart/form-data">
+        <h3>1. Student Profile Data</h3>
+        <label>Student Legal Name:</label><input type="text" name="student_name" required>
+        <label>Date of Birth:</label><input type="date" name="dob" required>
+        <label>Target Grade Class:</label>
+        <select name="grade" required>
+            <option value="">-- Choose Option --</option>
+            <option value="Kindergarten">Primary Kindergarten</option>
+            <option value="Grade 1-5">Grade Group 1 to 5</option>
+            <option value="Grade 6-10">Grade Group 6 to 10</option>
+            <option value="High School">High School Specialized</option>
+        </select>
+
+        <h3>2. Parent Guardian Contact Matrix</h3>
+        <label>Parent Name:</label><input type="text" name="parent_name" required>
+        <label>Mobile Number:</label><input type="tel" name="phone" required>
+        
+        <label style="margin-top:20px;">Upload Scanned Birth Certificate (PDF/JPG):</label>
+        <input type="file" id="birth_certificate" name="birth_certificate" accept=".pdf, .jpg, .jpeg, .png" required style="border: 1px dashed var(--secondary); padding: 15px; background: #fafafa; border-radius: 4px; width: 100%; box-sizing: border-box;">
+
+        <button type="submit" style="width:100%; margin-top:30px; background-color: var(--secondary);">Transmit Enrollment Application</button>
+    </form>
+</div>
+{% endblock %}
