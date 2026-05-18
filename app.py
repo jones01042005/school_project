@@ -16,7 +16,8 @@ app = Flask(
 app.secret_key = "super_secret_school_key"
 
 # MongoDB Setup
-client = MongoClient("mongodb://localhost:27017/")
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+client = MongoClient(MONGO_URI)
 db = client["school_db"]
 
 # Collections
